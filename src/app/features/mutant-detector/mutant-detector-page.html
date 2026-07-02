@@ -1,0 +1,68 @@
+<div class="page">
+  <app-animated-container animation="slide">
+    <header class="hero">
+      <h1 class="hero-title">Mutant Detector</h1>
+      <p class="hero-subtitle">DNA Sequence Analyzer</p>
+      <p class="hero-description">
+        Enter an N×N DNA matrix using bases <span class="base-a">A</span>, <span class="base-t">T</span>, <span class="base-c">C</span>, <span class="base-g">G</span>
+        to detect mutation sequences of four identical bases in a row.
+      </p>
+    </header>
+  </app-animated-container>
+
+  <app-animated-container animation="slide" [delayMs]="100">
+    <section class="card input-section">
+      <div class="card-header">
+        <label class="card-label" for="matrix-size">Matrix size</label>
+        <select
+          id="matrix-size"
+          class="size-select"
+          [value]="matrixSize()"
+          (change)="onSizeChange($event)"
+        >
+          @for (size of sizeOptions; track size) {
+            <option [value]="size">{{ size }} × {{ size }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="matrix-input-wrapper">
+        <app-dna-matrix-input
+          [matrixSize]="matrixSize()"
+          [errorCells]="errorCells()"
+          (dnaChange)="onDnaChange($event)"
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <p class="input-error" role="alert">
+          ⚠ {{ errorMessage() }}
+        </p>
+      }
+
+      <button
+        class="analyze-btn"
+        [class.analyze-btn--loading]="isAnalyzing()"
+        (click)="analyze()"
+        [disabled]="isAnalyzing()"
+      >
+        @if (isAnalyzing()) {
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Analyzing...</span>
+        } @else {
+          <span>🔬 Analyze DNA</span>
+        }
+      </button>
+    </section>
+  </app-animated-container>
+
+</div>
+
+<app-analysis-result-modal
+  [result]="analysisResult()?.isMutant ?? null"
+  [dna]="dnaInput()"
+  [sequences]="analysisResult()?.sequences ?? []"
+  [open]="showResultModal()"
+  (dismiss)="closeResult()"
+/>
+
