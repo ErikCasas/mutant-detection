@@ -51,8 +51,8 @@
 .base-g { color: var(--ctp-yellow); font-weight: 700; }
 
 .card {
-  width: 100%;
-  max-width: clamp(320px, 65vw, 560px);
+  width: fit-content;
+  max-width: min(95vw, 720px);
   background: var(--ctp-mantle);
   border-radius: 20px;
   padding: clamp(1rem, 2.5vw, 2rem);
@@ -94,6 +94,9 @@
   display: flex;
   justify-content: center;
   margin-bottom: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 0;
 }
 
 .input-error {

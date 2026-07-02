@@ -2,18 +2,23 @@
   display: flex;
   flex-direction: column;
   gap: clamp(4px, 0.5vw, 8px);
+  width: fit-content;
+  max-width: 100%;
 }
 
 .matrix-row {
   display: flex;
   gap: clamp(4px, 0.5vw, 8px);
+  max-width: 100%;
 }
 
 .matrix-cell {
-  width: clamp(2.5rem, 6vw, 4rem);
+  flex: 1;
+  min-width: 1.5rem;
+  max-width: 4rem;
   aspect-ratio: 1;
   text-align: center;
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-size: clamp(0.75rem, 2.5vw, 1.5rem);
   font-weight: 600;
   font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
   text-transform: uppercase;
