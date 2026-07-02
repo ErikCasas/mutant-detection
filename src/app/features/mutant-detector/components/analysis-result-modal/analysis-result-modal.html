@@ -1,0 +1,56 @@
+<div
+  class="overlay"
+  [class.overlay--visible]="open()"
+  (click)="onOverlayClick($event)"
+>
+  <div
+    class="modal"
+    [class.modal--mutant]="isMutant()"
+    [class.modal--human]="isHuman()"
+    [class.modal--visible]="open()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="isMutant() ? 'Mutant detected' : 'Human detected'"
+  >
+    <button class="modal-close" (click)="close()" aria-label="Close result">✕</button>
+
+    <div class="modal-header">
+      <span class="modal-icon">
+        {{ isMutant() ? '🧬' : '🧑' }}
+      </span>
+      <h2 class="modal-title">
+        {{ isMutant() ? 'MUTANT DETECTED' : 'HUMAN' }}
+      </h2>
+      <p class="modal-subtitle">
+        {{ isMutant() ? sequences().length + ' mutation sequences found' : 'No mutation sequences found' }}
+      </p>
+    </div>
+
+    <div class="modal-grid-preview">
+      <app-dna-sequence-grid
+        [dna]="dna()"
+        [sequences]="sequences()"
+        [showHighlight]="isMutant()"
+      />
+    </div>
+
+    @if (isMutant() && sequences().length > 0) {
+      <div class="modal-sequences">
+        <h3 class="sequences-title">Sequences detected</h3>
+        <div class="sequences-list">
+          @for (seq of sequences(); track $index) {
+            <div class="sequence-item">
+              <span class="sequence-base" [style.color]="getBaseColor(seq.base)">{{ seq.base }}×4</span>
+              <span class="sequence-direction">{{ seq.type }}</span>
+              <span class="sequence-positions">({{ seq.cells[0]!.join(',') }} → {{ seq.cells[3]!.join(',') }})</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <button class="modal-action" (click)="close()">
+      {{ isMutant() ? 'Continue Analysis' : 'Try Another DNA' }}
+    </button>
+  </div>
+</div>

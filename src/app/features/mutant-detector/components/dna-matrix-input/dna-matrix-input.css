@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.matrix-row {
+  display: flex;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.matrix-cell {
+  width: clamp(2.5rem, 6vw, 4rem);
+  aspect-ratio: 1;
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  text-transform: uppercase;
+  background: var(--ctp-surface0);
+  color: var(--ctp-text);
+  border: 2px solid var(--ctp-surface2);
+  border-radius: 10px;
+  outline: none;
+  caret-color: transparent;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 120ms var(--enter-ease);
+}
+
+.matrix-cell:focus {
+  border-color: var(--ctp-lavender);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctp-lavender) 30%, transparent);
+  transform: scale(1.05);
+}
+
+.matrix-cell--error {
+  border-color: var(--ctp-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctp-red) 30%, transparent);
+}
+
+.matrix-cell::placeholder {
+  color: transparent;
+}

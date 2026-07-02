@@ -1,0 +1,16 @@
+@for (r of rows(); track r) {
+  <div class="matrix-row">
+    @for (c of columns(); track c) {
+      <input
+        class="matrix-cell"
+        [class.matrix-cell--error]="isErrorCell(r, c)"
+        [attr.data-row]="r"
+        [attr.data-col]="c"
+        [maxLength]="1"
+        [placeholder]="''"
+        (input)="onCellInput(r, c, $event)"
+        (keydown)="onKeyDown(r, c, $event)"
+      />
+    }
+  </div>
+}

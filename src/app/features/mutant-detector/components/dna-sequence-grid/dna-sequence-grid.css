@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.grid-row {
+  display: flex;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.grid-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.5rem, 6vw, 4rem);
+  aspect-ratio: 1;
+  font-size: clamp(0.875rem, 2vw, 1.375rem);
+  font-weight: 700;
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  background: var(--ctp-surface0);
+  color: var(--cell-color, var(--ctp-text));
+  border: 2px solid var(--ctp-surface2);
+  border-radius: 10px;
+  transition: transform 220ms var(--enter-ease), box-shadow 220ms var(--enter-ease);
+}
+
+.grid-cell--highlighted {
+  border-color: var(--cell-color, var(--ctp-mauve));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cell-color, var(--ctp-mauve)) 40%, transparent);
+  animation: cellPulse 2s ease-in-out infinite;
+}
+
+@keyframes cellPulse {
+  0%, 100% { box-shadow: 0 0 8px color-mix(in srgb, var(--cell-color, var(--ctp-mauve)) 30%, transparent); }
+  50% { box-shadow: 0 0 16px color-mix(in srgb, var(--cell-color, var(--ctp-mauve)) 50%, transparent); }
+}

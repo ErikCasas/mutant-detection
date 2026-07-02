@@ -1,0 +1,16 @@
+<div class="grid">
+  @for (r of rows(); track r) {
+    <div class="grid-row">
+      @for (c of columns(); track c) {
+        <span
+          class="grid-cell"
+          [class.grid-cell--highlighted]="showHighlight() && highlightedCells().has(r + ',' + c)"
+          [style.--cell-color]="getBaseColor(dna()[r]?.[c])"
+          role="cell"
+        >
+          {{ dna()[r]?.[c] || '' }}
+        </span>
+      }
+    </div>
+  }
+</div>

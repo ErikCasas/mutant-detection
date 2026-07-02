@@ -1,0 +1,181 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--enter-ease);
+}
+
+.overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: clamp(320px, 70vw, 540px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--ctp-surface0);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--ctp-surface2);
+  opacity: 0;
+  transform: scale(0.9) translateY(16px);
+  transition: opacity 350ms var(--enter-ease), transform 350ms var(--enter-ease);
+}
+
+.modal--visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.modal--mutant {
+  border-color: color-mix(in srgb, var(--ctp-green) 40%, var(--ctp-mauve) 60%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+              0 0 40px color-mix(in srgb, var(--ctp-green) 15%, transparent);
+}
+
+.modal--human {
+  border-color: color-mix(in srgb, var(--ctp-blue) 50%, var(--ctp-teal) 50%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+              0 0 40px color-mix(in srgb, var(--ctp-blue) 10%, transparent);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--ctp-subtext0);
+  cursor: pointer;
+  padding: 0.375rem;
+  border-radius: 8px;
+  font-size: 1.125rem;
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.modal-close:hover {
+  color: var(--ctp-text);
+  background: var(--ctp-surface1);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.modal--mutant .modal-title {
+  color: var(--ctp-green);
+}
+
+.modal--human .modal-title {
+  color: var(--ctp-blue);
+}
+
+.modal-subtitle {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ctp-subtext0);
+}
+
+.modal-grid-preview {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.modal-sequences {
+  margin-bottom: 1.5rem;
+}
+
+.sequences-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ctp-subtext0);
+  margin: 0 0 0.75rem;
+}
+
+.sequences-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sequence-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ctp-base);
+  border-radius: 10px;
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 0.8125rem;
+}
+
+.sequence-base {
+  font-weight: 700;
+}
+
+.sequence-direction {
+  color: var(--ctp-subtext0);
+  text-transform: capitalize;
+}
+
+.sequence-positions {
+  color: var(--ctp-overlay0);
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.modal-action {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--enter-ease), box-shadow 160ms var(--enter-ease);
+}
+
+.modal--mutant .modal-action {
+  background: color-mix(in srgb, var(--ctp-green) 20%, transparent);
+  color: var(--ctp-green);
+  border: 1px solid color-mix(in srgb, var(--ctp-green) 40%, transparent);
+}
+
+.modal--human .modal-action {
+  background: color-mix(in srgb, var(--ctp-blue) 20%, transparent);
+  color: var(--ctp-blue);
+  border: 1px solid color-mix(in srgb, var(--ctp-blue) 40%, transparent);
+}
+
+.modal-action:active {
+  transform: scale(0.97);
+}
