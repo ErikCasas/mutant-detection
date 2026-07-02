@@ -1,0 +1,18 @@
+<div
+  class="badge"
+  [class.badge--mutant]="result() === true"
+  [class.badge--human]="result() === false"
+  [class.badge--visible]="result() !== null && animate()"
+  role="status"
+  aria-live="polite"
+>
+  @if (result() === true) {
+    <span class="badge-icon">🧬</span>
+    <span class="badge-label">MUTANT</span>
+    <span class="badge-count">{{ sequenceCount() }} sequences</span>
+  } @else if (result() === false) {
+    <span class="badge-icon">🧑</span>
+    <span class="badge-label">HUMAN</span>
+    <span class="badge-count">No mutation sequences</span>
+  }
+</div>

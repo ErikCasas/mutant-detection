@@ -1,0 +1,9 @@
+<div
+  class="animated-inner"
+  [class.animate-fade]="animation() === 'fade'"
+  [class.animate-slide]="animation() === 'slide'"
+  [class.animate-scale]="animation() === 'scale'"
+  [style.animation-delay]="delayMs() + 'ms'"
+>
+  <ng-content />
+</div>

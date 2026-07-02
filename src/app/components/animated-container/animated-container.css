@@ -1,0 +1,30 @@
+.animated-inner {
+  opacity: 0;
+}
+
+.animate-fade {
+  animation: fadeIn 300ms var(--enter-ease) forwards;
+}
+
+.animate-slide {
+  animation: slideUp 300ms var(--enter-ease) forwards;
+}
+
+.animate-scale {
+  animation: scaleIn 300ms var(--enter-ease) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

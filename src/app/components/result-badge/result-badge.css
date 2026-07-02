@@ -1,0 +1,45 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 400ms var(--enter-ease), transform 400ms var(--enter-ease);
+}
+
+.badge--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.badge--mutant {
+  background: color-mix(in srgb, var(--ctp-green) 15%, transparent);
+  color: var(--ctp-green);
+  border: 1px solid color-mix(in srgb, var(--ctp-green) 40%, transparent);
+}
+
+.badge--human {
+  background: color-mix(in srgb, var(--ctp-blue) 15%, transparent);
+  color: var(--ctp-blue);
+  border: 1px solid color-mix(in srgb, var(--ctp-blue) 40%, transparent);
+}
+
+.badge-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.badge-label {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-count {
+  font-weight: 400;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
